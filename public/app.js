@@ -183,6 +183,13 @@ async function loadCatalog() {
   updateGenres();
   showHero();
   renderGrid();
+  // A visitor can switch from a direct movie route to serials during a request.
+  if (
+    ["movie", "show"].includes(state.type) &&
+    !["saved", "news"].includes(state.view) &&
+    !tasks.includes(state.type) &&
+    !state.titles.some((title) => title.type === state.type)
+  ) loadCatalog();
 }
 function renderGrid() {
   $("#saved-count").textContent = saved.length;
