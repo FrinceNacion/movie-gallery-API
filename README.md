@@ -1,5 +1,9 @@
 # Movie Gallery API
 
+## Agregator web
+
+A responsive Indonesian web catalog and optional Cloudflare Worker deployment are included. See [WEB.md](WEB.md) for setup, tests, deployment to `agregator.icxhnk.com`, provider limitations and third-party notices. The original PHP API remains unchanged.
+
 A multi-site streaming link aggregator API to consolidate embed links from multiple provider sources into a unified backend service.
 
 ## Project Description
