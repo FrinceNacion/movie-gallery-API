@@ -1,0 +1,8 @@
+# Third-party notices
+
+- **Movie Gallery API** — https://github.com/FrinceNacion/movie-gallery-API, author FrinceNacion, reviewed commit `95f6330d03ebb96f8fef5a1615e1f0fb175fd4e8`. The existing PHP implementation is preserved. The edge adapter follows its provider architecture and URL conventions. No explicit upstream license was present; no license or redistribution right is asserted by this notice.
+- **2Embed metadata API** — https://api.2embed.cc. Metadata is requested at runtime, not bundled. Availability, accuracy, usage terms and content rights are controlled by the provider and respective rightsholders.
+- **TMDB artwork** — https://www.themoviedb.org. Poster/backdrop URLs supplied in provider metadata are loaded directly from `image.tmdb.org`, not copied into the repository. Artwork remains the property of its rightsholders. This product is not endorsed or certified by TMDB. Confirm applicable permissions and attribution requirements for production use.
+- **2Embed, VidSrc, VidLink, CinemaOS** — external link destinations inherited from the upstream architecture. No provider videos, audio, players or other media are downloaded or bundled. Displaying a generated link does not certify its availability or license.
+- **Cloudflare Wrangler** — development/deployment dependency. Its license and transitive dependency notices are provided by the installed npm packages and lockfile.
+- Interface layouts, CSS, SVG brand and small inline interface icons in this addition were authored for this project. No third-party website template, poster image file, font file, recording or sample media is bundled. Fonts use the visitor's system stack.

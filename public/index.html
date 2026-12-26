@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17151f" />
+    <meta
+      name="description"
+      content="Temukan film dan serial, jelajahi katalog lintas provider, dan simpan pilihanmu dalam satu tempat di Agregator."
+    />
+    <title>Agregator — Temukan cerita berikutnya</title>
+    <link rel="canonical" href="https://agregator.icxhnk.com/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Lewati navigasi</a>
+    <aside class="sidebar">
+      <a href="/" class="brand" aria-label="Agregator beranda"
+        ><img src="/favicon.svg" alt="" width="36" height="36" />agregator<span
+          class="brand-dot"
+          >.</span
+        ></a
+      >
+      <p class="nav-caption">Ruang jelajahmu</p>
+      <nav aria-label="Navigasi utama">
+        <a class="nav-link active" href="/" data-view="home"
+          ><span data-icon="compass"></span>Jelajahi</a
+        >
+        <a class="nav-link" href="/?view=movie" data-view="movie"
+          ><span data-icon="film"></span>Film</a
+        >
+        <a class="nav-link" href="/?view=show" data-view="show"
+          ><span data-icon="tv"></span>Serial TV</a
+        >
+        <a class="nav-link" href="/?view=saved" data-view="saved"
+          ><span data-icon="bookmark"></span>Daftar saya
+          <span id="saved-count" class="count">0</span></a
+        >
+        <a class="nav-link whats-new" href="/whats-new" data-view="news"
+          ><span data-icon="sparkles"></span>What's New
+          <span class="new-dot"></span
+        ></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="small-mark" data-icon="layers"></div>
+        <strong>Banyak sumber.<br />Satu tempat.</strong>
+        <p>Temukan cerita yang cocok<br />untuk malam ini.</p>
+        <span class="version">Agregator v0.1.0</span>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <p id="breadcrumb">Jelajahi <span>/ Pilihan untukmu</span></p>
+        <div class="header-tools">
+          <span class="catalog-label"><span></span>Katalog lintas provider</span
+          ><button
+            class="icon-button"
+            id="search-focus"
+            aria-label="Fokus pencarian"
+          >
+            <span data-icon="search"></span></button
+          ><a
+            class="avatar"
+            href="/?view=saved"
+            data-view="saved"
+            aria-label="Buka daftar saya"
+            ><span data-icon="user"></span
+          ></a>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <section class="hero" id="hero" aria-labelledby="hero-title">
+          <div id="hero-art" class="hero-art"></div>
+          <div class="hero-shade"></div>
+          <div class="hero-content">
+            <span class="feature-label"
+              ><span data-icon="sparkles"></span>Pilihan dari katalog</span
+            >
+            <h1 id="hero-title">Cerita berikutnya<br />dimulai di sini.</h1>
+            <p id="hero-meta" class="hero-meta">
+              Film dan serial, dalam satu tempat.
+            </p>
+            <p id="hero-description">
+              Jelajahi katalog, temukan pilihanmu, dan simpan cerita yang ingin
+              kamu ikuti.
+            </p>
+            <div class="hero-actions">
+              <button id="hero-detail" class="button primary" disabled>
+                <span data-icon="info"></span>Lihat detail</button
+              ><button id="hero-save" class="button glass" disabled>
+                <span data-icon="plus"></span>Daftar saya
+              </button>
+            </div>
+          </div>
+          <div class="hero-index">
+            <span class="hero-index-line"></span
+            ><span id="hero-index-text">Pilihan katalog</span>
+          </div>
+        </section>
+        <section
+          class="discovery"
+          id="discovery"
+          aria-labelledby="catalog-title"
+        >
+          <div class="section-top">
+            <div>
+              <h2 id="catalog-title">Temukan tontonanmu</h2>
+              <p id="catalog-subtitle">
+                Satu katalog untuk rasa penasaran yang tak habis-habis.
+              </p>
+            </div>
+            <label class="search"
+              ><span data-icon="search"></span
+              ><input
+                id="search"
+                type="search"
+                placeholder="Cari di katalog yang dimuat…"
+                aria-label="Cari di katalog yang dimuat"
+              /><kbd>/</kbd></label
+            >
+          </div>
+          <div class="filter-row">
+            <div class="tabs" aria-label="Jenis tontonan">
+              <button class="tab active" data-type="all">Semua</button
+              ><button class="tab" data-type="movie">Film</button
+              ><button class="tab" data-type="show">Serial TV</button>
+            </div>
+            <div class="selects">
+              <label
+                ><span class="sr-only">Filter genre</span
+                ><select id="genre">
+                  <option value="all">Semua genre</option>
+                </select></label
+              ><label
+                ><span class="sr-only">Urutkan katalog</span
+                ><select id="sort">
+                  <option value="trending">Sedang tren</option>
+                  <option value="rating">Rating tertinggi</option>
+                  <option value="year">Tahun terbaru</option>
+                  <option value="title">Judul A–Z</option>
+                </select></label
+              >
+            </div>
+          </div>
+          <div class="catalog-heading">
+            <h3 id="results-title">
+              Sedang ramai dibicarakan <span data-icon="trending"></span>
+            </h3>
+            <span id="results-count" aria-live="polite">Memuat katalog…</span>
+          </div>
+          <div id="notice" class="notice" role="status" hidden></div>
+          <div id="grid" class="movie-grid" aria-busy="true"></div>
+          <div class="load-more">
+            <button id="load-more" class="button secondary" hidden>
+              Muat lebih banyak <span data-icon="plus"></span>
+            </button>
+          </div>
+        </section>
+        <section id="news" class="news" hidden>
+          <span class="feature-label">What's New</span>
+          <h1>Cerita baru di Agregator.</h1>
+          <p>Perubahan yang membuat pengalaman jelajahmu lebih baik.</p>
+          <div id="releases"></div>
+        </section>
+        <footer>
+          <a href="/" class="footer-brand">agregator.</a>
+          <p>
+            Katalog dan tautan berasal dari provider pihak ketiga. Ketersediaan
+            dan metadata dapat berubah.
+          </p>
+          <button id="about" class="text-button">Tentang & sumber</button>
+        </footer>
+      </main>
+    </div>
+    <dialog id="detail-dialog" aria-labelledby="detail-title">
+      <button
+        class="dialog-close icon-button"
+        id="close-dialog"
+        aria-label="Tutup detail"
+      >
+        <span data-icon="x"></span>
+      </button>
+      <div id="detail-body"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <noscript
+      ><p class="noscript">
+        Aktifkan JavaScript untuk memuat katalog film dan serial.
+      </p></noscript
+    >
+  </body>
+</html>
